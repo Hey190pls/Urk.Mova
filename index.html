@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Прислівник — 7 клас</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --accent: #3b82f6;
+      --text: #e6e6e6;
+      --muted: #9ba3b4;
+    }
+
+    body {
+      font-family: system-ui, Arial;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      padding: 20px;
+      background: #11161d;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--accent)
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #222
+    }
+
+    .tab {
+      padding: 12px 18px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      color: var(--muted);
+      font-weight: 600;
+      transition: all .18s ease;
+      position: relative;
+    }
+
+    .tab:hover {
+      transform: translateY(-3px);
+      color: var(--text)
+    }
+
+    .active {
+      color: var(--accent);
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .page {
+      display: none;
+      padding-top: 20px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .35s ease, transform .35s ease
+    }
+
+    .page.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 12px 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45)
+    }
+
+    /* QUIZ */
+     #gameArea {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      background: #111;
+      border: 2px solid #333;
+      overflow: hidden;
+    }
+
+    .falling {
+      position: absolute;
+      background: #222;
+      border: 1px solid #555;
+      padding: 8px 14px;
+      border-radius: 6px;
+      animation: fall 4s linear;
+    }
+
+    @keyframes fall {
+      from {
+        top: -40px;
+      }
+
+      to {
+        top: 420px;
+      }
+    }
+
+    #score {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    #startBtn {
+      padding: 10px 20px;
+      background: #333;
+      border: none;
+      color: #eee;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    footer {
+      text-align: center;
+      margin: 20px 0;
+      color: var(--muted)
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Прислівник — 7 клас</h1>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <div class="tab active" data-page="p1">Теорія</div>
+      <div class="tab" data-page="p2">Правопис</div>
+      <div class="tab" data-page="p3">Закінчення</div>
+      <div class="tab" data-page="p4">Гра</div>
+      <div class="tab" data-page="p5">???</div>
+    </div>
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="p1">
+      <section class="card">
+        <h2>Що таке прислівник?</h2>
+        <p>Прислівник — незмінна частина мови, що відповідає на питання <em>як? коли? де? наскільки?</em> і
+          використовується для детальнішого опису дії, ознаки або стану. У 7 класі важливо розуміти походження
+          прислівників і їхню роль в реченні.</p>
+        <ul>
+          <li>Пояснює дієслово: <em>пише швидко</em>.</li>
+          <li>Пояснює прикметник: <em>надзвичайно гарний</em>.</li>
+          <li>Пояснює інший прислівник: <em>дуже тихо</em>.</li>
+          <li>Може вказувати на місце, час, спосіб дії, причину чи мету.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Наголошення</h2>
+        <p>Наголос часто впливає на правильну вимову й сприйняття слова. Памʼятай, що більшість прислівників мають
+          сталий наголос:</p>
+        <ul>
+          <li><em>вчОра</em></li>
+          <li><em>зАвтра</em></li>
+          <li><em>дОбре</em></li>
+          <li><em>погАно</em></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="p2">
+      <section class="card">
+        <h2>НЕ з прислівниками</h2>
+        <p><strong>Разом пишемо</strong>, коли слово без <code>не</code> не вживається або має нове значення:</p>
+        <ul>
+          <li><em>недовго</em></li>
+          <li><em>непомітно</em></li>
+          <li><em>нещодавно</em></li>
+        </ul>
+        <p><strong>Окремо</strong> пишемо при протиставленні:</p>
+        <p><em>не гарно, але правильно</em>.</p>
+      </section>
+
+      <section class="card">
+        <h2>НІ з прислівниками</h2>
+        <p>Разом у значенні повного заперечення:</p>
+        <ul>
+          <li><em>ніде</em></li>
+          <li><em>ніколи</em></li>
+          <li><em>нізвідки</em></li>
+        </ul>
+        <p>Окремо у словосполученнях:</p>
+        <p><em>ні з ким, ні до кого</em>.</p>
+      </section>
+
+      <section class="card">
+        <h2>-н- і -нн-</h2>
+        <p>Кількість <code>н</code> зберігається від прикметника:</p>
+        <ul>
+          <li><em>священний → священно</em></li>
+          <li><em>нескінченний → нескінченно</em></li>
+          <li><em>впевнений → впевнено</em></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="p3">
+      <section class="card">
+        <h2>Закінчення И та І</h2>
+        <p>Правопис прислівників на <strong>-и</strong> й <strong>-і</strong> залежить від вимови та попереднього
+          приголосного:</p>
+        <ul>
+          <li><strong>И</strong> — після твердих приголосних: <em>трохи, навкруги, по-людськи</em>.</li>
+          <li><strong>І</strong> — після мʼяких або шиплячих: <em>двічі, нарешті, втричі</em>.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- PAGE 4 (GAME) -->
+    <div id="p4" class="page fade-in">
+      <h2>Міні‑гра: спіймай правильний прислівник</h2>
+      <button id="startBtn">Старт</button>
+      <div id="gameArea"></div>
+      <div id="score">Рахунок: 0</div>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div class="page" id="p5">
+      <section class="card">
+        <p>Якщо ми це закінчили тоді приступаємо до 3 етапу!</p>
+      </section>
+    </div>
+  </div>
+
+  <footer></footer>
+
+
+  <script>
+    // Перемикання вкладок
+    const tabs = document.querySelectorAll('.tab');
+    const pages = document.querySelectorAll('.page');
+
+    tabs.forEach(tab => {
+      tab.onclick = () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        pages.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.page).classList.add('active');
+      };
+    });
+
+    // ГРА
+    const adverbs = [
+      { q: "Як?", a: "швидко", wrong: ["високий", "стілець"] },
+      { q: "Де?", a: "вгорі", wrong: ["білий", "камінь"] },
+      { q: "Коли?", a: "завтра", wrong: ["зелений", "робітник"] }
+    ];
+
+    let score = 0;
+    let gameInterval = null;
+
+    function startGame() {
+      score = 0;
+      document.getElementById('score').textContent = "Рахунок: " + score;
+      gameInterval = setInterval(spawnWord, 1100);
+      setTimeout(() => clearInterval(gameInterval), 20000);
+    }
+
+    document.getElementById('startBtn').onclick = startGame;
+
+    function spawnWord() {
+      const area = document.getElementById('gameArea');
+      const set = adverbs[Math.floor(Math.random() * adverbs.length)];
+      const isCorrect = Math.random() < 0.33;
+
+      const word = document.createElement('div');
+      word.className = 'falling';
+      word.style.left = Math.random() * (area.clientWidth - 80) + 'px';
+
+      word.textContent = isCorrect ? set.a : set.wrong[Math.floor(Math.random() * 2)];
+      word.dataset.correct = isCorrect;
+
+      word.onclick = () => {
+        if (word.dataset.correct === 'true') score++;
+        else score--;
+        document.getElementById('score').textContent = "Рахунок: " + score;
+        word.remove();
+      };
+
+      area.appendChild(word);
+      setTimeout(() => word.remove(), 4000);
+    }
+  </script>
+</body>
+
+</html>
